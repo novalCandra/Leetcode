@@ -1,29 +1,29 @@
-function SolveProblem(score) {
+let score = prompt("masukam score");
+let dataHuda = prompt("Massukan score users pertama");
+let dataForga = prompt("Masukan score users kedua");
+function SolveProblem(score, dataHuda, dataForga) {
     // validasi pertama
-    if (score.length < 3) return "";
-    // console.log(score)
+    if (score.length < 3 && Number.parseInt(score) <= 0) return "";
 
-    let N = Number.parseInt(score[0])
-
+    let N = Number.parseInt(score)
 
     // perbandingan perulangan
-    const perbandinganPertama = score[1]
-    const perbadinganKedua = score[2]
-    console.log(perbandinganPertama)
-    console.log(perbadinganKedua)
+    const perbandinganPertama = dataHuda.replace(/,/g, "").trim().split(/\s+/).map(Number)
+    const perbadinganKedua = dataForga.replace(/,/g, "").trim().split(/\s+/).map(Number)
 
-    let dataHuda = 0;
-    let dataForga = 0;
-    console.log(`sebelum masuk perulangan`, dataHuda)
-    console.log(`sebelum masuk perulangan`, dataForga)
+
+    let dataStateHuda = 0
+    let dataStateForga = 0
 
     // perulanga increments
     for (let i = 0; i < N; i++) {
         if (perbandinganPertama[i] > perbadinganKedua[i]) {
-            dataHuda++;
+            dataStateHuda++;
         } else if (perbandinganPertama[i] < perbadinganKedua[i]) {
-            dataForga++;
+            dataStateForga++;
         }
     }
-    console.log(`Score perbadingan dari  Huda dan Forga : \nhuda ${dataHuda} - ${dataForga} Forga`)
+    console.log(`Score perbadingan dari  Huda dan Forga : huda ${dataStateHuda} - ${dataStateForga} Forga`)
 }
+
+SolveProblem(score, dataHuda, dataForga);

@@ -22,7 +22,7 @@
 // };
 //
 
-var cancellable = function (fn, args, t) {
+let cancellable = function (fn, args, t) {
   let TimerStart = setTimeout(function () {
     fn.apply(null, args);
   }, t);
